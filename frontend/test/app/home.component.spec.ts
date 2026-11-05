@@ -69,15 +69,15 @@ describe('HomeComponent', () => {
     component = fixture.componentInstance;
     http = TestBed.inject(HttpTestingController);
   };
-  const dashboardRequest = () => http.expectOne(req => req.url === '/dashboardDetails/batch-view');
+  const dashboardRequest = () => http.expectOne(req => req.url === '/v1/dashboardDetails/batch-view');
   const answerLookups = () => {
-    http.expectOne('/api/v1/batches/filter-options').flush({ countries: [{ code: 'US', name: 'United States' }] });
-    http.expectOne('/api/v1/report-configs/report-groups').flush([
+    http.expectOne('/v1/batches/filter-options').flush({ countries: [{ code: 'US', name: 'United States' }] });
+    http.expectOne('/v1/report-configs/report-groups').flush([
       { reportGroupId: 1, reportGroupName: 'RG 1', countryCode: 'US' },
       { reportGroupId: 2, reportGroupName: 'RG 2', countryCode: 'CA' }
     ]);
   };
-  const start = (query: Record<string, string> = {}, response: unknown = dashboard()) => {
+  const start = (query: Record<string, string> = {}, response: ReturnType<typeof dashboard> = dashboard()) => {
     create();
     route.setQuery(query);
     fixture.detectChanges();
@@ -105,8 +105,8 @@ describe('HomeComponent', () => {
   it('tolerates failing lookups and a failing dashboard', () => {
     create();
     fixture.detectChanges();
-    http.expectOne('/api/v1/batches/filter-options').flush('x', { status: 500, statusText: 'err' });
-    http.expectOne('/api/v1/report-configs/report-groups').flush('x', { status: 500, statusText: 'err' });
+    http.expectOne('/v1/batches/filter-options').flush('x', { status: 500, statusText: 'err' });
+    http.expectOne('/v1/report-configs/report-groups').flush('x', { status: 500, statusText: 'err' });
     dashboardRequest().flush('x', { status: 500, statusText: 'err' });
     expect(component.countryOptions()).toEqual([]);
     expect(component.reportGroupOptions()).toEqual([]);
@@ -165,7 +165,7 @@ describe('HomeComponent', () => {
     component.setReportPeriod({ target: { value: 'CUSTOM' } } as unknown as Event);
     component.setStartDate({ target: { value: '2026-09-01' } } as unknown as Event);
     component.applyFilters({ preventDefault: jest.fn() } as unknown as SubmitEvent);
-    http.expectNone(req => req.url === '/dashboardDetails/batch-view');
+    http.expectNone(req => req.url === '/v1/dashboardDetails/batch-view');
     expect(component.dashboardError()).toBe('Select both custom dates.');
     expect(component.dashboardDetails()).toBeNull();
 

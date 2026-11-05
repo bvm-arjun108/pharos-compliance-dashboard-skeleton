@@ -23,7 +23,7 @@ interface ReportGroupOption {
 }
 
 // Batch View's own narrower response -- Transactions Overview reads a separate endpoint
-// (/dashboardDetails/transaction-view) with its own response shape, since the two pages don't
+// (/v1/dashboardDetails/transaction-view) with its own response shape, since the two pages don't
 // share a payload anymore.
 interface BatchDashboardResponse {
   batchesRan: number;
@@ -603,11 +603,11 @@ export class HomeComponent implements OnInit {
       )
       .subscribe();
     this.restoreRouteFilters();
-    this.http.get<BatchFilterOptionsResponse>('/api/v1/batches/filter-options').subscribe({
+    this.http.get<BatchFilterOptionsResponse>('/v1/batches/filter-options').subscribe({
       next: options => this.countryOptions.set(options.countries),
       error: () => this.countryOptions.set([])
     });
-    this.http.get<ReportGroupOption[]>('/api/v1/report-configs/report-groups').subscribe({
+    this.http.get<ReportGroupOption[]>('/v1/report-configs/report-groups').subscribe({
       next: options => this.reportGroupOptions.set(options),
       error: () => this.reportGroupOptions.set([])
     });
@@ -623,7 +623,7 @@ export class HomeComponent implements OnInit {
    *  one country, so this is a genuine many-to-one narrowing (a country can have several report
    *  groups). Unfiltered when country is 'ALL'. Same fix as batch-explorer.component.ts's
    *  filteredReportGroupOptions -- both dropdowns had the identical bug (report group list never
-   *  scoped to the selected country) since both load from the same unfiltered /api/v1/report-configs
+   *  scoped to the selected country) since both load from the same unfiltered /v1/report-configs
    *  call. */
   readonly filteredReportGroupOptions = computed(() => {
     const country = this.country();
@@ -964,7 +964,7 @@ export class HomeComponent implements OnInit {
   }
 
   private fetchDashboardDetails(params: HttpParams): Observable<BatchDashboardResponse> {
-    return this.http.get<BatchDashboardResponse>('/dashboardDetails/batch-view', { params }).pipe(
+    return this.http.get<BatchDashboardResponse>('/v1/dashboardDetails/batch-view', { params }).pipe(
       tap(details => {
         this.attentionPage.set(0);
         this.dashboardDetails.set(details);

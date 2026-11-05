@@ -30,7 +30,7 @@ class SqlUiSectionResolverTest {
 
   @Test
   void batchReportMetricsMapToTheirDataSelectionCards() {
-    String path = "/api/v1/transactions/report";
+    String path = "/v1/transactions/report";
     assertThat(section(path, null)).endsWith("Default transaction metric");
     assertThat(section(path, "SELECTED")).endsWith("Data Selection > Selected data");
     assertThat(section(path, "FILTERED")).endsWith("Data Selection > Total exclusions");
@@ -44,14 +44,14 @@ class SqlUiSectionResolverTest {
 
   @Test
   void otherEndpointsMapToTheirScreens() {
-    assertThat(section("/api/v1/transactions/period-report", null)).contains("Reporting-period transaction list");
-    assertThat(section("/api/v1/transactions/search", null)).contains("Transaction lookup");
-    assertThat(section("/dashboardDetails/batch-view", null)).startsWith("Batch View");
-    assertThat(section("/dashboardDetails/transaction-view", null)).startsWith("Transactions Overview");
-    assertThat(section("/api/v1/batches/filter-options", null)).contains("Search and country filters");
-    assertThat(section("/api/v1/batches", null)).contains("Queue and summary");
-    assertThat(section("/api/v1/batches/1/B1/1", null)).contains("Selected batch");
-    assertThat(section("/api/v1/report-configs", null)).startsWith("Report Config");
-    assertThat(section("/api/v1/health", null)).startsWith("System");
+    assertThat(section("/v1/transactions/period-report", null)).contains("Reporting-period transaction list");
+    assertThat(section("/v1/transactions/search", null)).contains("Transaction lookup");
+    assertThat(section("/v1/dashboardDetails/batch-view", null)).startsWith("Batch View");
+    assertThat(section("/v1/dashboardDetails/transaction-view", null)).startsWith("Transactions Overview");
+    assertThat(section("/v1/batches/filter-options", null)).contains("Search and country filters");
+    assertThat(section("/v1/batches", null)).contains("Queue and summary");
+    assertThat(section("/v1/batches/1/B1/1", null)).contains("Selected batch");
+    assertThat(section("/v1/report-configs", null)).startsWith("Report Config");
+    assertThat(section("/", null)).startsWith("System");
   }
 }

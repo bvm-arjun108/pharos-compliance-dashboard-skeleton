@@ -37,7 +37,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Tag(name = "Transaction Evidence", description = "Record-level evidence reports scoped to one reconciliation batch")
-@RequestMapping("/api/v1/transactions")
+@RequestMapping("/v1/transactions")
 public interface TransactionReportApi {
   @Operation(operationId = "getTransactionEvidenceReport", summary = "Get a transaction evidence report for one batch metric", description = "R"
       + "eturns the aggregate reconciliation count together with every available latest-state journey or exclusion-audit record. "

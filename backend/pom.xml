@@ -27,6 +27,7 @@
         <prince-of-space.version>2.2.0</prince-of-space.version>
         <spotless-maven-plugin.version>3.10.0</spotless-maven-plugin.version>
         <jacoco-maven-plugin.version>0.8.12</jacoco-maven-plugin.version>
+        <git-commit-id-maven-plugin.version>9.0.2</git-commit-id-maven-plugin.version>
     </properties>
 
     <dependencyManagement>
@@ -153,6 +154,42 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>build-info</id>
+                        <goals>
+                            <goal>build-info</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>io.github.git-commit-id</groupId>
+                <artifactId>git-commit-id-maven-plugin</artifactId>
+                <version>${git-commit-id-maven-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <!-- Merge with Spring Boot's managed Git-properties execution instead of
+                             adding a second invocation of the same goal. -->
+                        <id>default</id>
+                        <phase>initialize</phase>
+                        <goals>
+                            <goal>revision</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <failOnNoGitDirectory>false</failOnNoGitDirectory>
+                    <generateGitPropertiesFile>true</generateGitPropertiesFile>
+                    <includeOnlyProperties>
+                        <property>git.branch</property>
+                        <property>git.commit.id.abbrev</property>
+                        <property>git.commit.id.full</property>
+                        <property>git.commit.time</property>
+                        <property>git.build.time</property>
+                        <property>git.tags</property>
+                    </includeOnlyProperties>
+                </configuration>
             </plugin>
             <plugin>
                 <!-- Testcontainers-based tests (tagged "integration", see PostgresIntegrationTest)

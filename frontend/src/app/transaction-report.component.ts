@@ -89,7 +89,7 @@ interface TransactionEvidenceRecord {
   processingComplete: boolean | null;
 }
 
-/** Fetched per transaction when its row is expanded -- see GET /api/v1/transactions/detail. */
+/** Fetched per transaction when its row is expanded -- see GET /v1/transactions/detail. */
 interface TransactionEvidenceDetail {
   recordKey: string;
   identifier: string;
@@ -166,7 +166,7 @@ interface TransactionReportResponse {
   size: number;
 }
 
-/** Raw shape of GET /api/v1/transactions/report, before the context is tagged 'BATCH'. */
+/** Raw shape of GET /v1/transactions/report, before the context is tagged 'BATCH'. */
 interface RawBatchReportResponse {
   context: Omit<BatchReportContext, 'kind'>;
   metric: TransactionMetric;
@@ -188,7 +188,7 @@ interface RawBatchReportResponse {
   size: number;
 }
 
-/** Raw shape of GET /api/v1/transactions/period-report, before the context is tagged 'PERIOD'. */
+/** Raw shape of GET /v1/transactions/period-report, before the context is tagged 'PERIOD'. */
 interface RawPeriodReportResponse {
   context: Omit<PeriodReportContext, 'kind'>;
   metricLabel: string;
@@ -629,7 +629,7 @@ export class TransactionReportComponent implements OnInit {
 
     const generation = this.detailGeneration;
     this.pendingDetails.add(record.recordKey);
-    this.http.get<TransactionEvidenceDetail>('/api/v1/transactions/detail', { params })
+    this.http.get<TransactionEvidenceDetail>('/v1/transactions/detail', { params })
       .pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: detail => {
         if (generation !== this.detailGeneration) { return; }
@@ -741,7 +741,7 @@ export class TransactionReportComponent implements OnInit {
       .set('page', this.page())
       .set('size', this.size());
 
-    this.http.get<RawBatchReportResponse>('/api/v1/transactions/report', { params }).subscribe({
+    this.http.get<RawBatchReportResponse>('/v1/transactions/report', { params }).subscribe({
       next: raw => {
         this.report.set({
           ...raw,
@@ -781,7 +781,7 @@ export class TransactionReportComponent implements OnInit {
       params = params.set('reason', this.reason().trim());
     }
 
-    this.http.get<RawPeriodReportResponse>('/api/v1/transactions/period-report', { params }).subscribe({
+    this.http.get<RawPeriodReportResponse>('/v1/transactions/period-report', { params }).subscribe({
       next: raw => {
         this.report.set({
           ...raw,
@@ -816,7 +816,7 @@ export class TransactionReportComponent implements OnInit {
       params = params.set('reportGroupId', this.reportGroupId()!);
     }
 
-    this.http.get<string[]>('/api/v1/transactions/period-report/batches', { params }).subscribe({
+    this.http.get<string[]>('/v1/transactions/period-report/batches', { params }).subscribe({
       next: ids => this.batchIdOptions.set(ids),
       error: () => this.batchIdOptions.set([])
     });

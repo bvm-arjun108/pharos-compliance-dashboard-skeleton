@@ -34,7 +34,7 @@ class TracingNamedParameterJdbcTemplateTest {
   @Test
   void aFailedQueryIsRecordedAsFailedAndRethrown() {
     when(delegate.query(anyString(), any(MapSqlParameterSource.class), eq(MAPPER))).thenThrow(new DataRetrievalFailureException("down"));
-    tracker.beginRequest("GET", "/api/v1/health", "t", "s");
+    tracker.beginRequest("GET", "/", "t", "s");
     assertThatThrownBy(() -> template.query("select 1", new MapSqlParameterSource(), MAPPER)).isInstanceOf(
         DataRetrievalFailureException.class);
     assertThat(tracker.completeRequest(500).orElseThrow().failedQueryCount()).isEqualTo(1);

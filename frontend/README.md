@@ -17,7 +17,7 @@ npm ci
 npm start
 ```
 
-Open `http://localhost:4200`. The dev server proxies `/api`, `/dashboardDetails`, and `/actuator` to a backend running locally on `http://localhost:8085` (see `proxy.conf.json`).
+Open `http://localhost:4200`. The dev server proxies `/v1` API calls to a backend running locally on `http://localhost:8085` (see `proxy.conf.json`).
 
 ## Build
 

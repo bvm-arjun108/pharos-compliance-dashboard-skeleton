@@ -32,7 +32,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Tag(name = "Batch Explorer", description = "Prioritized batch work queue and selected-batch diagnostic preview")
-@RequestMapping("/api/v1/batches")
+@RequestMapping("/v1/batches")
 public interface BatchExplorerApi {
   @Operation(operationId = "getBatchFilterOptions", summary = "Get backend-managed Batch Explorer filter values", description = "Returns "
       + "distinct active countries from report_group_config. Multiple report groups configured for one country are consolidated "

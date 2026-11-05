@@ -155,13 +155,13 @@ describe('TransactionReportComponent', () => {
 
   const loadBatch = (transactions = [record()], matching = transactions.length) => {
     start(batchQuery);
-    http.expectOne(req => req.url === '/api/v1/transactions/report').flush(batchReport(transactions, matching));
+    http.expectOne(req => req.url === '/v1/transactions/report').flush(batchReport(transactions, matching));
     fixture.detectChanges();
   };
   const loadPeriod = (transactions = [record()], matching = transactions.length, query: Record<string, string> = periodQuery) => {
     start(query);
-    http.expectOne('/api/v1/transactions/period-report/batches?' + new URLSearchParams({ fromDate: query['fromDate'], toDate: query['toDate'], country: query['country'] ?? 'ALL', ...(query['reportGroupId'] ? { reportGroupId: query['reportGroupId'] } : {}) }).toString()).flush(['B1', 'B2', 'X9']);
-    http.expectOne(req => req.url === '/api/v1/transactions/period-report').flush(periodReport(transactions, matching));
+    http.expectOne('/v1/transactions/period-report/batches?' + new URLSearchParams({ fromDate: query['fromDate'], toDate: query['toDate'], country: query['country'] ?? 'ALL', ...(query['reportGroupId'] ? { reportGroupId: query['reportGroupId'] } : {}) }).toString()).flush(['B1', 'B2', 'X9']);
+    http.expectOne(req => req.url === '/v1/transactions/period-report').flush(periodReport(transactions, matching));
     fixture.detectChanges();
   };
 
@@ -174,7 +174,7 @@ describe('TransactionReportComponent', () => {
 
   it('loads a batch report with the route filters', () => {
     start(batchQuery);
-    const request = http.expectOne(req => req.url === '/api/v1/transactions/report');
+    const request = http.expectOne(req => req.url === '/v1/transactions/report');
     expect(request.request.params.get('metric')).toBe('EXCLUDED');
     expect(request.request.params.get('search')).toBe('x');
     expect(request.request.params.get('sortDirection')).toBe('ASC');
@@ -186,7 +186,7 @@ describe('TransactionReportComponent', () => {
 
   it('reports an error when the batch report fails', () => {
     start(batchQuery);
-    http.expectOne(req => req.url === '/api/v1/transactions/report').flush('x', { status: 500, statusText: 'err' });
+    http.expectOne(req => req.url === '/v1/transactions/report').flush('x', { status: 500, statusText: 'err' });
     expect(component.error()).toContain('could not be loaded');
     expect(component.loading()).toBe(false);
   });
@@ -206,14 +206,14 @@ describe('TransactionReportComponent', () => {
     const query = { fromDate: '2026-09-01', toDate: '2026-09-30' };
     loadPeriod([record()], 1, query);
     route.setQuery({ ...query, page: '1' });
-    http.expectOne(req => req.url === '/api/v1/transactions/period-report').flush(periodReport([]));
+    http.expectOne(req => req.url === '/v1/transactions/period-report').flush(periodReport([]));
     expect(component.reportGroupId()).toBeNull();
   });
 
   it('reports errors for a failed period report and a failed picker', () => {
     start({ fromDate: '2026-09-01', toDate: '2026-09-30' });
-    http.expectOne(req => req.url === '/api/v1/transactions/period-report/batches').flush('x', { status: 500, statusText: 'err' });
-    http.expectOne(req => req.url === '/api/v1/transactions/period-report').flush('x', { status: 500, statusText: 'err' });
+    http.expectOne(req => req.url === '/v1/transactions/period-report/batches').flush('x', { status: 500, statusText: 'err' });
+    http.expectOne(req => req.url === '/v1/transactions/period-report').flush('x', { status: 500, statusText: 'err' });
     expect(component.batchIdOptions()).toEqual([]);
     expect(component.error()).toContain('could not be loaded');
   });
@@ -301,13 +301,13 @@ describe('TransactionReportComponent', () => {
     component.openBatchView();
 
     route.setQuery({ fromDate: '2026-09-01', toDate: '2026-09-30', origin: 'overview' });
-    http.expectOne(req => req.url === '/api/v1/transactions/period-report/batches').flush([]);
-    http.expectOne(req => req.url === '/api/v1/transactions/period-report').flush(periodReport([]));
+    http.expectOne(req => req.url === '/v1/transactions/period-report/batches').flush([]);
+    http.expectOne(req => req.url === '/v1/transactions/period-report').flush(periodReport([]));
     component.goBack();
     expect(router.navigate).toHaveBeenLastCalledWith(['/transaction-view'], expect.anything());
 
     route.setQuery({ fromDate: '2026-09-01', toDate: '2026-09-30' });
-    http.expectOne(req => req.url === '/api/v1/transactions/period-report').flush(periodReport([]));
+    http.expectOne(req => req.url === '/v1/transactions/period-report').flush(periodReport([]));
     component.goBack();
     expect(router.navigate).toHaveBeenLastCalledWith(['/batches']);
   });
@@ -401,13 +401,13 @@ describe('TransactionReportComponent', () => {
     loadBatch([record(), record({ recordKey: 'J:2', identifier: '2' })]);
     const row = component.report()!.transactions[0];
     component.toggleExpanded(row);
-    const request = http.expectOne(req => req.url === '/api/v1/transactions/detail');
+    const request = http.expectOne(req => req.url === '/v1/transactions/detail');
     expect(request.request.params.get('scope')).toBe('BATCH');
     expect(request.request.params.get('metric')).toBe('EXCLUDED');
     expect(request.request.params.get('reportGroupId')).toBe('1');
     expect(component.detailLoadingKey()).toBe('JOURNEY:1');
     component.loadDetail(row);
-    http.expectNone(req => req.url === '/api/v1/transactions/detail');
+    http.expectNone(req => req.url === '/v1/transactions/detail');
     request.flush(detail());
     expect(component.detailFor(row)?.senderName).toBe('S');
     expect(component.detailLoadingKey()).toBeNull();
@@ -415,7 +415,7 @@ describe('TransactionReportComponent', () => {
     component.toggleExpanded(row);
     expect(component.expandedRecordKey()).toBeNull();
     component.toggleExpanded(row);
-    http.expectNone(req => req.url === '/api/v1/transactions/detail');
+    http.expectNone(req => req.url === '/v1/transactions/detail');
     expect(component.detailFor(component.report()!.transactions[1])).toBeNull();
   });
 
@@ -423,7 +423,7 @@ describe('TransactionReportComponent', () => {
     loadPeriod();
     const row = component.report()!.transactions[0];
     component.toggleExpanded(row);
-    const request = http.expectOne(req => req.url === '/api/v1/transactions/detail');
+    const request = http.expectOne(req => req.url === '/v1/transactions/detail');
     expect(request.request.params.get('scope')).toBe('PERIOD');
     expect(request.request.params.get('batchScopedExcluded')).toBe('true');
     expect(request.request.params.get('batchIdFilter')).toBe('B');
@@ -437,7 +437,7 @@ describe('TransactionReportComponent', () => {
     expect(component.detailErrorKey()).toBe('J:2');
 
     component.toggleExpanded(first);
-    http.expectOne(req => req.url === '/api/v1/transactions/detail').flush('x', { status: 500, statusText: 'err' });
+    http.expectOne(req => req.url === '/v1/transactions/detail').flush('x', { status: 500, statusText: 'err' });
     expect(component.detailErrorKey()).toBe('JOURNEY:1');
 
     component.reportGroupId.set(null);
@@ -450,16 +450,16 @@ describe('TransactionReportComponent', () => {
     loadBatch([record()]);
     const row = component.report()!.transactions[0];
     component.toggleExpanded(row);
-    const stale = http.expectOne(req => req.url === '/api/v1/transactions/detail');
+    const stale = http.expectOne(req => req.url === '/v1/transactions/detail');
     route.setQuery({ ...batchQuery, page: '2' });
-    http.expectOne(req => req.url === '/api/v1/transactions/report').flush(batchReport([record()]));
+    http.expectOne(req => req.url === '/v1/transactions/report').flush(batchReport([record()]));
     stale.flush(detail());
     expect(component.detailFor(row)).toBeNull();
 
     component.toggleExpanded(row);
-    const failing = http.expectOne(req => req.url === '/api/v1/transactions/detail');
+    const failing = http.expectOne(req => req.url === '/v1/transactions/detail');
     route.setQuery({ ...batchQuery, page: '3' });
-    http.expectOne(req => req.url === '/api/v1/transactions/report').flush(batchReport([record()]));
+    http.expectOne(req => req.url === '/v1/transactions/report').flush(batchReport([record()]));
     failing.flush('x', { status: 500, statusText: 'err' });
     expect(component.detailErrorKey()).toBeNull();
   });
@@ -471,7 +471,7 @@ describe('TransactionReportComponent', () => {
     component.detailLoadingKey.set(null);
     component.loadDetail(row);
     expect(component.detailLoadingKey()).toBe('JOURNEY:1');
-    http.expectOne(req => req.url === '/api/v1/transactions/detail').flush(detail());
+    http.expectOne(req => req.url === '/v1/transactions/detail').flush(detail());
   });
 
   it('keeps the loading marker when a different row finishes loading and errors only for the open row', () => {
@@ -479,7 +479,7 @@ describe('TransactionReportComponent', () => {
     const [first, second] = component.report()!.transactions;
     component.loadDetail(first);
     component.loadDetail(second);
-    const requests = http.match(req => req.url === '/api/v1/transactions/detail');
+    const requests = http.match(req => req.url === '/v1/transactions/detail');
     expect(component.detailLoadingKey()).toBe('J:2');
     requests[0].flush(detail());
     expect(component.detailLoadingKey()).toBe('J:2');
@@ -490,7 +490,7 @@ describe('TransactionReportComponent', () => {
   it('renders the populated report', () => {
     loadBatch([record({ comments: 'EXCLUDED_BECAUSE_SML' }), record({ recordKey: 'R:1', source: 'RULE_HIT', status: 'REPORTED' })], 2);
     component.toggleExpanded(component.report()!.transactions[0]);
-    http.expectOne(req => req.url === '/api/v1/transactions/detail').flush(detail({ ruleHitsJson: JSON.stringify([{ ruleId: 'R1', isReported: true, reportingTimestamp: null, bucketId: 1, attemptId: 2 }]) }));
+    http.expectOne(req => req.url === '/v1/transactions/detail').flush(detail({ ruleHitsJson: JSON.stringify([{ ruleId: 'R1', isReported: true, reportingTimestamp: null, bucketId: 1, attemptId: 2 }]) }));
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Available transaction evidence');
   });

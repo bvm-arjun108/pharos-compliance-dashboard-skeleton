@@ -61,7 +61,7 @@ interface BatchHealthTrend {
   totalExcludedTransactions: number;
 }
 
-// Transactions Overview's own endpoint (/dashboardDetails/transaction-view) -- Batch View reads
+// Transactions Overview's own endpoint (/v1/dashboardDetails/transaction-view) -- Batch View reads
 // a separate endpoint with its own response shape, since the two pages don't share a payload
 // anymore.
 interface TransactionDashboardResponse {
@@ -664,11 +664,11 @@ export class TransactionOverviewComponent implements OnInit, AfterViewInit, OnDe
 
   ngOnInit(): void {
     this.restoreRouteFilters();
-    this.http.get<BatchFilterOptionsResponse>('/api/v1/batches/filter-options').subscribe({
+    this.http.get<BatchFilterOptionsResponse>('/v1/batches/filter-options').subscribe({
       next: options => this.countryOptions.set(options.countries),
       error: () => this.countryOptions.set([])
     });
-    this.http.get<ReportGroupOption[]>('/api/v1/report-configs/report-groups').subscribe({
+    this.http.get<ReportGroupOption[]>('/v1/report-configs/report-groups').subscribe({
       next: options => this.reportGroupOptions.set(options),
       error: () => this.reportGroupOptions.set([])
     });
@@ -753,7 +753,7 @@ export class TransactionOverviewComponent implements OnInit, AfterViewInit, OnDe
     this.searchLoading.set(true);
     this.searchError.set(null);
     this.http
-      .get<TransactionSearchResponse>('/api/v1/transactions/search', { params })
+      .get<TransactionSearchResponse>('/v1/transactions/search', { params })
       .subscribe({
         next: response => {
           this.searchLoading.set(false);
@@ -1295,7 +1295,7 @@ export class TransactionOverviewComponent implements OnInit, AfterViewInit, OnDe
       params = params.set('reportGroupId', this.reportGroupId());
     }
 
-    this.http.get<TransactionDashboardResponse>('/dashboardDetails/transaction-view', { params }).subscribe({
+    this.http.get<TransactionDashboardResponse>('/v1/dashboardDetails/transaction-view', { params }).subscribe({
       next: details => {
         this.dashboardDetails.set({
           ...details,

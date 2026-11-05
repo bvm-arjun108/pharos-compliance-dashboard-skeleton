@@ -331,7 +331,7 @@ export class ReportConfigComponent implements OnInit {
 
   private loadFilterOptions(): void {
     this.http
-      .get<ReportConfigFilterOptions>('/api/v1/report-configs/filter-options')
+      .get<ReportConfigFilterOptions>('/v1/report-configs/filter-options')
       .subscribe({
         next: options => this.filterOptions.set(options),
         error: () => this.filterOptions.set({ countries: [], reportTypes: [] })
@@ -352,7 +352,7 @@ export class ReportConfigComponent implements OnInit {
       params = params.set('reportGroupId', this.reportGroupId());
     }
 
-    this.http.get<ReportConfigExplorerResponse>('/api/v1/report-configs', { params }).subscribe({
+    this.http.get<ReportConfigExplorerResponse>('/v1/report-configs', { params }).subscribe({
       next: response => {
         this.response.set(response);
         this.listLoading.set(false);
@@ -375,7 +375,7 @@ export class ReportConfigComponent implements OnInit {
     this.detailError.set(null);
     this.selectedDetails.set(null);
     const transformerVersion = encodeURIComponent(config.transformerVersionId);
-    const url = `/api/v1/report-configs/${config.reportGroupId}/${config.reportSelectionVersionId}/${transformerVersion}`;
+    const url = `/v1/report-configs/${config.reportGroupId}/${config.reportSelectionVersionId}/${transformerVersion}`;
     this.http.get<ReportConfigDetails>(url).subscribe({
       next: details => {
         if (this.configKey(this.selectedConfig()) === this.configKey(config)) {

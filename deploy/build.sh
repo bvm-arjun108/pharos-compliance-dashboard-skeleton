@@ -48,13 +48,13 @@ echo "    Started backend (pid $(cat "$PID_FILE")), logging to $LOG_FILE"
 
 echo "==> Waiting for backend health check"
 for _ in $(seq 1 20); do
-  if curl -sf -o /dev/null http://localhost:8085/actuator/health; then
+  if curl -sf -o /dev/null http://localhost:8085/; then
     echo "    Backend is UP"
     break
   fi
   sleep 1
 done
-curl -s http://localhost:8085/actuator/health || echo "    Backend did not respond -- check $LOG_FILE"
+curl -s http://localhost:8085/ || echo "    Backend did not respond -- check $LOG_FILE"
 
 if command -v nginx >/dev/null 2>&1; then
   echo "==> Reloading nginx (picks up any config change; static files are served fresh on every request already)"

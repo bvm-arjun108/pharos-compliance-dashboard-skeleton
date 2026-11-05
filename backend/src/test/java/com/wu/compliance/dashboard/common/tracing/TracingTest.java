@@ -54,7 +54,7 @@ class TracingTest {
     when(accessor.current()).thenReturn(identifiers);
     MockHttpServletResponse response = new MockHttpServletResponse();
     response.setStatus(status);
-    filter.doFilter(new MockHttpServletRequest("GET", "/api/v1/health"), response, chain);
+    filter.doFilter(new MockHttpServletRequest("GET", "/"), response, chain);
     return response;
   }
 
@@ -67,7 +67,7 @@ class TracingTest {
     MockHttpServletResponse response = run(200, new TraceIdentifiers("t", "s"), (req, res) -> {});
     assertThat(response.getHeader(RequestTracingWebFilter.TRACE_ID_HEADER)).isEqualTo("t");
     assertThat(response.getHeader(RequestTracingWebFilter.SPAN_ID_HEADER)).isEqualTo("s");
-    verify(tracker).beginRequest("GET", "/api/v1/health", "t", "s");
+    verify(tracker).beginRequest("GET", "/", "t", "s");
     verify(summaryLogger).log(summary);
   }
 

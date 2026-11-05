@@ -114,15 +114,15 @@ describe('ReportConfigComponent', () => {
     fixture.detectChanges();
   };
   const answerOptions = () =>
-    http.expectOne('/api/v1/report-configs/filter-options').flush({ countries: [{ code: 'US', name: 'United States' }], reportTypes: ['CTR'] });
+    http.expectOne('/v1/report-configs/filter-options').flush({ countries: [{ code: 'US', name: 'United States' }], reportTypes: ['CTR'] });
   const answerList = (configs: ReturnType<typeof listItem>[]) =>
-    http.expectOne(req => req.url === '/api/v1/report-configs').flush(explorer(configs));
+    http.expectOne(req => req.url === '/v1/report-configs').flush(explorer(configs));
 
   it('loads filter options, configurations and the first configuration details', () => {
     start();
     answerOptions();
     answerList([listItem(1), listItem(2)]);
-    http.expectOne('/api/v1/report-configs/1/2/tv%2F1').flush(details());
+    http.expectOne('/v1/report-configs/1/2/tv%2F1').flush(details());
     fixture.detectChanges();
 
     expect(component.filterOptions().countries).toHaveLength(1);
@@ -134,7 +134,7 @@ describe('ReportConfigComponent', () => {
   it('reads filters from the route and sends them to the API', () => {
     start({ country: 'CA', status: 'ACTIVE', reportType: 'SAR', reportGroupId: '12ab3' });
     answerOptions();
-    const request = http.expectOne(req => req.url === '/api/v1/report-configs');
+    const request = http.expectOne(req => req.url === '/v1/report-configs');
     expect(request.request.params.get('country')).toBe('CA');
     expect(request.request.params.get('status')).toBe('ACTIVE');
     expect(request.request.params.get('reportType')).toBe('SAR');
@@ -152,8 +152,8 @@ describe('ReportConfigComponent', () => {
 
   it('shows an error when the list cannot be loaded and empties filter options on failure', () => {
     start();
-    http.expectOne('/api/v1/report-configs/filter-options').flush('x', { status: 500, statusText: 'err' });
-    http.expectOne(req => req.url === '/api/v1/report-configs').flush('x', { status: 500, statusText: 'err' });
+    http.expectOne('/v1/report-configs/filter-options').flush('x', { status: 500, statusText: 'err' });
+    http.expectOne(req => req.url === '/v1/report-configs').flush('x', { status: 500, statusText: 'err' });
     expect(component.listError()).toContain('could not be loaded');
     expect(component.response()).toBeNull();
     expect(component.filterOptions().countries).toEqual([]);
@@ -163,7 +163,7 @@ describe('ReportConfigComponent', () => {
     start();
     answerOptions();
     answerList([listItem(1)]);
-    http.expectOne('/api/v1/report-configs/1/2/tv%2F1').flush('x', { status: 404, statusText: 'nf' });
+    http.expectOne('/v1/report-configs/1/2/tv%2F1').flush('x', { status: 404, statusText: 'nf' });
     expect(component.detailError()).toContain('could not be loaded');
     expect(component.detailLoading()).toBe(false);
   });
@@ -172,15 +172,15 @@ describe('ReportConfigComponent', () => {
     start();
     answerOptions();
     answerList([listItem(1), listItem(2)]);
-    http.expectOne('/api/v1/report-configs/1/2/tv%2F1').flush(details());
+    http.expectOne('/v1/report-configs/1/2/tv%2F1').flush(details());
 
     component.selectConfig(listItem(1));
-    http.expectNone('/api/v1/report-configs/1/2/tv%2F1');
+    http.expectNone('/v1/report-configs/1/2/tv%2F1');
 
     component.selectConfig(listItem(2));
-    const first = http.expectOne('/api/v1/report-configs/2/2/tv%2F1');
+    const first = http.expectOne('/v1/report-configs/2/2/tv%2F1');
     component.selectConfig(listItem(3));
-    const second = http.expectOne('/api/v1/report-configs/3/2/tv%2F1');
+    const second = http.expectOne('/v1/report-configs/3/2/tv%2F1');
     first.flush(details({ identity: { ...details().identity, reportGroupId: 2 } }));
     expect(component.selectedDetails()).toBeNull();
     second.flush(details({ identity: { ...details().identity, reportGroupId: 3 } }));
@@ -270,7 +270,7 @@ describe('ReportConfigComponent', () => {
     start();
     answerOptions();
     answerList([listItem(1)]);
-    http.expectOne('/api/v1/report-configs/1/2/tv%2F1').flush(
+    http.expectOne('/v1/report-configs/1/2/tv%2F1').flush(
       details({ strategies: { ...details().strategies, reconciliationStrategyMetadata: '{"a":"b"}' } })
     );
     fixture.detectChanges();

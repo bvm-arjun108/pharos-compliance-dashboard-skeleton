@@ -5,7 +5,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { BatchExplorerComponent } from '../../src/app/batch-explorer.component';
 import { RouteStub, RouterStub } from '../support/router-stubs';
 
-const queueItem = (overrides: Record<string, unknown> = {}) => ({
+type BatchQueueItem = Parameters<BatchExplorerComponent['selectBatch']>[0];
+
+const queueItem = (overrides: Partial<BatchQueueItem> = {}): BatchQueueItem => ({
   reportGroupId: 1,
   reportGroupName: 'RG 1',
   batchId: 'BIN 1',
@@ -144,13 +146,13 @@ describe('BatchExplorerComponent', () => {
     fixture.detectChanges();
   };
   const answerLookups = () => {
-    http.expectOne('/api/v1/batches/filter-options').flush({ countries: [{ code: 'US', name: 'United States' }] });
-    http.expectOne('/api/v1/report-configs/report-groups').flush([
+    http.expectOne('/v1/batches/filter-options').flush({ countries: [{ code: 'US', name: 'United States' }] });
+    http.expectOne('/v1/report-configs/report-groups').flush([
       { reportGroupId: 1, reportGroupName: 'RG 1', countryCode: 'US' },
       { reportGroupId: 2, reportGroupName: 'RG 2', countryCode: 'CA' }
     ]);
   };
-  const queueRequest = () => http.expectOne(req => req.url === '/api/v1/batches');
+  const queueRequest = () => http.expectOne(req => req.url === '/v1/batches');
 
   it('loads the queue, selects the first batch and loads its details and report config', () => {
     start();
@@ -159,8 +161,8 @@ describe('BatchExplorerComponent', () => {
     expect(request.request.params.get('status')).toBe('ALL');
     expect(request.request.params.get('reportGroupId')).toBeNull();
     request.flush(explorer([queueItem(), queueItem({ batchId: 'B2' })]));
-    http.expectOne('/api/v1/batches/1/BIN%201/1').flush(details());
-    http.expectOne('/api/v1/report-configs/1/2/tv%2F1').flush(configDetails);
+    http.expectOne('/v1/batches/1/BIN%201/1').flush(details());
+    http.expectOne('/v1/report-configs/1/2/tv%2F1').flush(configDetails);
     fixture.detectChanges();
 
     expect(component.selectedBatch()?.batchId).toBe('BIN 1');
@@ -179,7 +181,7 @@ describe('BatchExplorerComponent', () => {
     expect(request.request.params.get('batchId')).toBe('B2');
     expect(request.request.params.get('page')).toBe('2');
     request.flush(explorer([queueItem({ batchId: 'B1' }), queueItem({ batchId: 'B2', sequenceNumber: 3 })]));
-    http.expectOne('/api/v1/batches/1/B2/3').flush(details({ reportSelectionVersionId: null, transformerVersionId: null }));
+    http.expectOne('/v1/batches/1/B2/3').flush(details({ reportSelectionVersionId: null, transformerVersionId: null }));
     expect(component.selectedBatch()?.sequenceNumber).toBe(3);
     expect(component.reportConfigSummary()).toBeNull();
   });
@@ -188,8 +190,8 @@ describe('BatchExplorerComponent', () => {
     start({ reportGroupId: '1', batchId: 'MISSING', sequenceNumber: '9' });
     answerLookups();
     queueRequest().flush(explorer([queueItem({ batchId: 'B1' })]));
-    http.expectOne('/api/v1/batches/1/B1/1').flush(details());
-    http.expectOne('/api/v1/report-configs/1/2/tv%2F1').flush('x', { status: 500, statusText: 'err' });
+    http.expectOne('/v1/batches/1/B1/1').flush(details());
+    http.expectOne('/v1/report-configs/1/2/tv%2F1').flush('x', { status: 500, statusText: 'err' });
     expect(component.selectedBatch()?.batchId).toBe('B1');
     expect(component.reportConfigSummary()).toBeNull();
     expect(component.reportConfigLoading()).toBe(false);
@@ -197,8 +199,8 @@ describe('BatchExplorerComponent', () => {
 
   it('handles an empty queue and failures of each request', () => {
     start();
-    http.expectOne('/api/v1/batches/filter-options').flush('x', { status: 500, statusText: 'err' });
-    http.expectOne('/api/v1/report-configs/report-groups').flush('x', { status: 500, statusText: 'err' });
+    http.expectOne('/v1/batches/filter-options').flush('x', { status: 500, statusText: 'err' });
+    http.expectOne('/v1/report-configs/report-groups').flush('x', { status: 500, statusText: 'err' });
     queueRequest().flush(explorer([]));
     expect(component.selectedBatch()).toBeNull();
     expect(component.filterOptions().countries).toEqual([]);
@@ -219,15 +221,15 @@ describe('BatchExplorerComponent', () => {
     start();
     answerLookups();
     queueRequest().flush(explorer([queueItem(), queueItem({ batchId: 'B2' })]));
-    const first = http.expectOne('/api/v1/batches/1/BIN%201/1');
+    const first = http.expectOne('/v1/batches/1/BIN%201/1');
     component.selectBatch(queueItem({ batchId: 'B2' }));
     expect(first.cancelled).toBe(true);
-    http.expectOne('/api/v1/batches/1/B2/1').flush('x', { status: 500, statusText: 'err' });
+    http.expectOne('/v1/batches/1/B2/1').flush('x', { status: 500, statusText: 'err' });
     expect(component.detailError()).toContain('could not be loaded');
     expect(component.detailLoading()).toBe(false);
 
     component.selectBatch(queueItem({ batchId: 'B2' }));
-    http.expectNone('/api/v1/batches/1/B2/1');
+    http.expectNone('/v1/batches/1/B2/1');
   });
 
   it('keeps the filter fields consistent', () => {
@@ -279,8 +281,8 @@ describe('BatchExplorerComponent', () => {
     start({ fromDate: '2026-09-01', toDate: '2026-09-30', batchId: ' b ' });
     answerLookups();
     queueRequest().flush(explorer([queueItem()]));
-    http.expectOne('/api/v1/batches/1/BIN%201/1').flush(details());
-    http.expectOne('/api/v1/report-configs/1/2/tv%2F1').flush(configDetails);
+    http.expectOne('/v1/batches/1/BIN%201/1').flush(details());
+    http.expectOne('/v1/report-configs/1/2/tv%2F1').flush(configDetails);
 
     component.goToDashboard();
     expect(router.navigate).toHaveBeenLastCalledWith(['/batches'], { queryParams: { fromDate: '2026-09-01', toDate: '2026-09-30', batchId: 'b', country: 'ALL' } });
@@ -380,8 +382,8 @@ describe('BatchExplorerComponent', () => {
     start();
     answerLookups();
     queueRequest().flush(explorer([queueItem(), queueItem({ batchId: 'OK', status: 'SUCCESSFUL', totalIssues: 0, transformationFailureMismatch: false })]));
-    http.expectOne('/api/v1/batches/1/BIN%201/1').flush(details());
-    http.expectOne('/api/v1/report-configs/1/2/tv%2F1').flush(configDetails);
+    http.expectOne('/v1/batches/1/BIN%201/1').flush(details());
+    http.expectOne('/v1/report-configs/1/2/tv%2F1').flush(configDetails);
     fixture.detectChanges();
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(text).toContain('BIN 1');

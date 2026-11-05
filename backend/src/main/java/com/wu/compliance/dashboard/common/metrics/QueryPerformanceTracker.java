@@ -91,29 +91,29 @@ public class QueryPerformanceTracker {
   }
 
   private String resolveView(String endpoint) {
-    if (endpoint.endsWith("/dashboardDetails/batch-view")) {
+    if (endpoint.endsWith("/v1/dashboardDetails/batch-view")) {
       return "DASHBOARD_BATCH_VIEW";
     }
-    if (endpoint.endsWith("/dashboardDetails/transaction-view")) {
+    if (endpoint.endsWith("/v1/dashboardDetails/transaction-view")) {
       return "DASHBOARD_TRANSACTION_VIEW";
     }
-    if (endpoint.startsWith("/api/v1/batches")) {
+    if (endpoint.startsWith("/v1/batches")) {
       return endpoint.endsWith("/filter-options")
           ? "BATCH_FILTER_OPTIONS"
-          : "/api/v1/batches".equals(endpoint) ? "BATCH_EXPLORER" : "BATCH_DETAILS";
+          : "/v1/batches".equals(endpoint) ? "BATCH_EXPLORER" : "BATCH_DETAILS";
     }
-    if (endpoint.startsWith("/api/v1/report-configs")) {
+    if (endpoint.startsWith("/v1/report-configs")) {
       return endpoint.endsWith("/filter-options")
           ? "REPORT_CONFIG_FILTER_OPTIONS"
-          : "/api/v1/report-configs".equals(endpoint) ? "REPORT_CONFIG" : "REPORT_CONFIG_DETAILS";
+          : "/v1/report-configs".equals(endpoint) ? "REPORT_CONFIG" : "REPORT_CONFIG_DETAILS";
     }
-    if (endpoint.startsWith("/api/v1/transactions/period-report")) {
+    if (endpoint.startsWith("/v1/transactions/period-report")) {
       return "TRANSACTION_PERIOD_REPORT";
     }
-    if (endpoint.startsWith("/api/v1/transactions/report")) {
+    if (endpoint.startsWith("/v1/transactions/report")) {
       return "TRANSACTION_BATCH_REPORT";
     }
-    if (endpoint.startsWith("/api/v1/health")) {
+    if ("/".equals(endpoint)) {
       return "HEALTH";
     }
     return "API";

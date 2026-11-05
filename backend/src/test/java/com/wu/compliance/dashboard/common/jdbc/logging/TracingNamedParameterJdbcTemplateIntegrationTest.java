@@ -65,7 +65,7 @@ class TracingNamedParameterJdbcTemplateIntegrationTest extends PostgresIntegrati
   void recordsQueryPerformanceOnlyWhileARequestIsActive() {
     QueryPerformanceTracker tracker = new QueryPerformanceTracker(new QueryPerformanceProperties(true, null));
     var tracing = new TracingNamedParameterJdbcTemplate(jdbcTemplate, tracker, new ObjectMapper());
-    tracker.beginRequest("GET", "/api/v1/health", "trace-1", "span-1");
+    tracker.beginRequest("GET", "/", "trace-1", "span-1");
 
     tracing.query(SQL_RESOURCES.load("sql/health/select-one.sql"), new MapSqlParameterSource(), (rs, rowNum) -> rs.getInt("one"));
 

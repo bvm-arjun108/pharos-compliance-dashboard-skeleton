@@ -30,7 +30,7 @@ pharos-compliance-dashboard/
 
 If you use `nvm`, run `nvm install` and `nvm use` inside `frontend` to select the version recorded in `.nvmrc`.
 
-The Angular development server is available at `http://localhost:4200`. It proxies `/api`, `/actuator`, and `/dashboardDetails` calls to Spring Boot at `http://localhost:8085`.
+The Angular development server is available at `http://localhost:4200`. It proxies `/v1` API calls to Spring Boot at `http://localhost:8085`.
 
 ## Run from a terminal
 
@@ -52,9 +52,9 @@ npm start
 Smoke checks:
 
 ```bash
-curl http://localhost:8085/api/v1/health
-curl http://localhost:8085/actuator/health
-curl "http://localhost:8085/dashboardDetails?fromDate=2026-08-01&toDate=2026-08-31"
+curl http://localhost:8085/
+curl http://localhost:8085/info
+curl "http://localhost:8085/v1/dashboardDetails?fromDate=2026-08-01&toDate=2026-08-31"
 ```
 
 ## Backend architecture
@@ -150,7 +150,7 @@ Then start the backend:
 mvn -f backend/pom.xml spring-boot:run
 ```
 
-Override the runtime connection using `DB_URL`, `DB_DRIVER`, `DB_USER`, `DB_PASSWORD`, `DB_CONNECTION_TIMEOUT`, `DB_MAX_POOL_SIZE`, and `DB_MIN_IDLE`. These environment variables feed the production-compatible `common.postgres` properties. The custom `/api/v1/health` endpoint runs a hand-written SQL query and includes the connected database and schema in its response. Database migrations remain external because the dashboard does not currently own the Pharos schema.
+Override the runtime connection using `DB_URL`, `DB_DRIVER`, `DB_USER`, `DB_PASSWORD`, `DB_CONNECTION_TIMEOUT`, `DB_MAX_POOL_SIZE`, and `DB_MIN_IDLE`. These environment variables feed the production-compatible `common.postgres` properties. The custom `/` health endpoint runs a hand-written SQL query and includes the connected database and schema in its response. Build and Git metadata are available from `/info`. Database migrations remain external because the dashboard does not currently own the Pharos schema.
 
 ### SQL debug logging
 

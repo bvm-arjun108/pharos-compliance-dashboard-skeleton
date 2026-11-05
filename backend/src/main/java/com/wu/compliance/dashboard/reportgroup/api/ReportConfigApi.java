@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Tag(name = "Report Configuration", description = "Read-only report-group configuration discovery and inspection")
-@RequestMapping("/api/v1/report-configs")
+@RequestMapping("/v1/report-configs")
 public interface ReportConfigApi {
   @Operation(operationId = "getReportConfigFilterOptions", summary = "Get report-configuration filters", description = "Returns distinct "
       + "active countries and report types from report_group_config.")

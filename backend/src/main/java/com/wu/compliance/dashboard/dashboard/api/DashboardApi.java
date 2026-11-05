@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Tag(name = "Compliance Dashboard", description = "Operational batch health and issue-driver metrics")
-@RequestMapping("/dashboardDetails")
+@RequestMapping("/v1/dashboardDetails")
 public interface DashboardApi {
   @Operation(operationId = "getBatchDashboard", summary = "Get Batch View dashboard details", description = "Returns aggregate batch"
       + " KPIs, the adaptive batch-health trend, and report groups requiring attention for an inclusive date range. Split from"

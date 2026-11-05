@@ -29,10 +29,10 @@ public final class SqlUiSectionResolver {
     if (path.contains("/transactions")) {
       return "Transactions > Transaction lookup";
     }
-    if (path.endsWith("/dashboardDetails/batch-view")) {
+    if (path.endsWith("/v1/dashboardDetails/batch-view")) {
       return "Batch View > Dashboard KPIs, trend, and attention list";
     }
-    if (path.endsWith("/dashboardDetails/transaction-view")) {
+    if (path.endsWith("/v1/dashboardDetails/transaction-view")) {
       return "Transactions Overview > Dashboard KPIs, reason breakdowns, and trend";
     }
     if (path.contains("/batches")) {

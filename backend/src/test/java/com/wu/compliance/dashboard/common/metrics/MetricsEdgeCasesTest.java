@@ -21,23 +21,23 @@ class MetricsEdgeCasesTest {
 
   @Test
   void endpointsAreClassifiedIntoViews() {
-    assertThat(viewFor("/dashboardDetails/transaction-view")).isEqualTo("DASHBOARD_TRANSACTION_VIEW");
-    assertThat(viewFor("/api/v1/batches/filter-options")).isEqualTo("BATCH_FILTER_OPTIONS");
-    assertThat(viewFor("/api/v1/batches")).isEqualTo("BATCH_EXPLORER");
-    assertThat(viewFor("/api/v1/batches/1/B/1")).isEqualTo("BATCH_DETAILS");
-    assertThat(viewFor("/api/v1/report-configs/filter-options")).isEqualTo("REPORT_CONFIG_FILTER_OPTIONS");
-    assertThat(viewFor("/api/v1/report-configs")).isEqualTo("REPORT_CONFIG");
-    assertThat(viewFor("/api/v1/report-configs/1/2/v")).isEqualTo("REPORT_CONFIG_DETAILS");
-    assertThat(viewFor("/api/v1/transactions/period-report")).isEqualTo("TRANSACTION_PERIOD_REPORT");
-    assertThat(viewFor("/api/v1/transactions/report")).isEqualTo("TRANSACTION_BATCH_REPORT");
-    assertThat(viewFor("/api/v1/health")).isEqualTo("HEALTH");
+    assertThat(viewFor("/v1/dashboardDetails/transaction-view")).isEqualTo("DASHBOARD_TRANSACTION_VIEW");
+    assertThat(viewFor("/v1/batches/filter-options")).isEqualTo("BATCH_FILTER_OPTIONS");
+    assertThat(viewFor("/v1/batches")).isEqualTo("BATCH_EXPLORER");
+    assertThat(viewFor("/v1/batches/1/B/1")).isEqualTo("BATCH_DETAILS");
+    assertThat(viewFor("/v1/report-configs/filter-options")).isEqualTo("REPORT_CONFIG_FILTER_OPTIONS");
+    assertThat(viewFor("/v1/report-configs")).isEqualTo("REPORT_CONFIG");
+    assertThat(viewFor("/v1/report-configs/1/2/v")).isEqualTo("REPORT_CONFIG_DETAILS");
+    assertThat(viewFor("/v1/transactions/period-report")).isEqualTo("TRANSACTION_PERIOD_REPORT");
+    assertThat(viewFor("/v1/transactions/report")).isEqualTo("TRANSACTION_BATCH_REPORT");
+    assertThat(viewFor("/")).isEqualTo("HEALTH");
     assertThat(viewFor("/something/else")).isEqualTo("API");
   }
 
   @Test
   void failedQueriesAreCountedAndZeroElapsedTimeGivesZeroPercent() {
     QueryPerformanceTracker tracker = new QueryPerformanceTracker(new QueryPerformanceProperties(true, Duration.ZERO));
-    tracker.beginRequest("GET", "/api/v1/health", "t", "s");
+    tracker.beginRequest("GET", "/", "t", "s");
     tracker.recordQuery("q", "READ", 5, null, true);
     QueryPerformanceSummary summary = tracker.completeRequest(500).orElseThrow();
     assertThat(summary.failedQueryCount()).isEqualTo(1);

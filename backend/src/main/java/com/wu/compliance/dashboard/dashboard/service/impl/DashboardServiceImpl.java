@@ -35,7 +35,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 /**
- * Batch View and Transactions Overview used to share one {@code /dashboardDetails} endpoint and
+ * Batch View and Transactions Overview used to share one {@code /v1/dashboardDetails} endpoint and
  * response -- each page threw away roughly half the payload and paid for query work the other
  * page owned (Batch View never reads {@code topExclusionReasons}/{@code notReportedReasons};
  * Transactions Overview never reads the batch KPI counts or {@code reportGroupsRequiringAttention}

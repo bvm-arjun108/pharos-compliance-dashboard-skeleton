@@ -58,14 +58,14 @@ describe('TransactionOverviewComponent', () => {
     fixture.detectChanges();
   };
   const answerLookups = () => {
-    http.expectOne('/api/v1/batches/filter-options').flush({ countries: [{ code: 'US', name: 'United States' }] });
-    http.expectOne('/api/v1/report-configs/report-groups').flush([
+    http.expectOne('/v1/batches/filter-options').flush({ countries: [{ code: 'US', name: 'United States' }] });
+    http.expectOne('/v1/report-configs/report-groups').flush([
       { reportGroupId: 1, reportGroupName: 'RG 1', countryCode: 'US' },
       { reportGroupId: 2, reportGroupName: 'RG 2', countryCode: 'CA' }
     ]);
   };
-  const dashboardRequest = () => http.expectOne(req => req.url === '/dashboardDetails/transaction-view');
-  const start = (query: Record<string, string> = { country: 'US' }, response: unknown = dashboard()) => {
+  const dashboardRequest = () => http.expectOne(req => req.url === '/v1/dashboardDetails/transaction-view');
+  const start = (query: Record<string, string> = { country: 'US' }, response: ReturnType<typeof dashboard> = dashboard()) => {
     create(query);
     answerLookups();
     dashboardRequest().flush(response);
@@ -99,8 +99,8 @@ describe('TransactionOverviewComponent', () => {
 
   it('tolerates failing lookups and a failing dashboard', () => {
     create({ country: 'US' });
-    http.expectOne('/api/v1/batches/filter-options').flush('x', { status: 500, statusText: 'err' });
-    http.expectOne('/api/v1/report-configs/report-groups').flush('x', { status: 500, statusText: 'err' });
+    http.expectOne('/v1/batches/filter-options').flush('x', { status: 500, statusText: 'err' });
+    http.expectOne('/v1/report-configs/report-groups').flush('x', { status: 500, statusText: 'err' });
     dashboardRequest().flush('x', { status: 500, statusText: 'err' });
     expect(component.countryOptions()).toEqual([]);
     expect(component.reportGroupOptions()).toEqual([]);
@@ -135,7 +135,7 @@ describe('TransactionOverviewComponent', () => {
     component.resetFilters();
     expect(component.country()).toBe('ALL');
     expect(component.reportPeriod()).toBe('LAST_7_DAYS');
-    http.expectNone(req => req.url === '/dashboardDetails/transaction-view');
+    http.expectNone(req => req.url === '/v1/dashboardDetails/transaction-view');
   });
 
   it('keeps previously stored batch id when persisting', () => {
@@ -161,7 +161,7 @@ describe('TransactionOverviewComponent', () => {
     component.setSearchQuery({ target: { value: '123' } } as unknown as Event);
     component.runSearch({ preventDefault: jest.fn() } as unknown as Event);
     expect(component.searchError()).toBe('Select both custom dates.');
-    http.expectNone('/api/v1/transactions/search');
+    http.expectNone('/v1/transactions/search');
 
     component.setEndDate({ target: { value: '2026-09-30' } } as unknown as Event);
     component.applyFilters({ preventDefault: jest.fn() } as unknown as SubmitEvent);
@@ -215,12 +215,12 @@ describe('TransactionOverviewComponent', () => {
       component.setSearchQuery({ target: { value } } as unknown as Event);
     };
     const run = () => component.runSearch({ preventDefault: jest.fn() } as unknown as Event);
-    const request = () => http.expectOne(req => req.url === '/api/v1/transactions/search');
+    const request = () => http.expectOne(req => req.url === '/v1/transactions/search');
 
     it('ignores a blank query', () => {
       searchFor('   ');
       run();
-      http.expectNone(req => req.url === '/api/v1/transactions/search');
+      http.expectNone(req => req.url === '/v1/transactions/search');
     });
 
     it('sends the whole scope and redirects on the first MTCN', () => {

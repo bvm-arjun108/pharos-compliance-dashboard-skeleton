@@ -170,7 +170,7 @@ interface ReportGroupOption {
   countryCode: string;
 }
 
-// Only the fields this page reads from GET /api/v1/report-configs/{reportGroupId}/
+// Only the fields this page reads from GET /v1/report-configs/{reportGroupId}/
 // {reportSelectionVersionId}/{transformerVersionId} -- the full response also carries
 // processingBehavior/rules/strategies, which this summary panel doesn't show.
 interface ReportConfigDetailsResponse {
@@ -526,11 +526,11 @@ export class BatchExplorerComponent implements OnInit {
   }
 
   private loadFilterOptions(): void {
-    this.http.get<BatchFilterOptionsResponse>('/api/v1/batches/filter-options').subscribe({
+    this.http.get<BatchFilterOptionsResponse>('/v1/batches/filter-options').subscribe({
       next: options => this.filterOptions.set(options),
       error: () => this.filterOptions.set({ countries: [] })
     });
-    this.http.get<ReportGroupOption[]>('/api/v1/report-configs/report-groups').subscribe({
+    this.http.get<ReportGroupOption[]>('/v1/report-configs/report-groups').subscribe({
       next: options => this.reportGroupOptions.set(options),
       error: () => this.reportGroupOptions.set([])
     });
@@ -564,7 +564,7 @@ export class BatchExplorerComponent implements OnInit {
       params = params.set('reportGroupId', this.reportGroupId()!);
     }
 
-    return this.http.get<BatchExplorerResponse>('/api/v1/batches', { params }).pipe(
+    return this.http.get<BatchExplorerResponse>('/v1/batches', { params }).pipe(
       tap(response => {
         this.response.set(response);
         this.queueLoading.set(false);
@@ -603,7 +603,7 @@ export class BatchExplorerComponent implements OnInit {
 
   private fetchBatchDetails(batch: BatchQueueItem): Observable<unknown> {
     const batchId = encodeURIComponent(batch.batchId);
-    const url = `/api/v1/batches/${batch.reportGroupId}/${batchId}/${batch.sequenceNumber}`;
+    const url = `/v1/batches/${batch.reportGroupId}/${batchId}/${batch.sequenceNumber}`;
     return this.http.get<BatchDetailsResponse>(url).pipe(
       tap(details => {
         this.selectedDetails.set(details);
@@ -637,7 +637,7 @@ export class BatchExplorerComponent implements OnInit {
     }
     this.reportConfigLoading.set(true);
     this.reportConfigSummary.set(null);
-    const path = `/api/v1/report-configs/${reportGroupId}/${reportSelectionVersionId}/${encodeURIComponent(transformerVersionId)}`;
+    const path = `/v1/report-configs/${reportGroupId}/${reportSelectionVersionId}/${encodeURIComponent(transformerVersionId)}`;
     return this.http.get<ReportConfigDetailsResponse>(path).pipe(
       tap(response => {
         this.reportConfigSummary.set({

@@ -7,6 +7,10 @@ spring:
   threads:
     virtual:
       enabled: true
+  jackson:
+    datatype:
+      datetime:
+        write-dates-as-timestamps: false
 common:
   postgres:
     url: ${DB_URL:jdbc:postgresql://localhost:5439/pharosRBT}
@@ -20,6 +24,7 @@ common:
 management:
   endpoints:
     web:
+      base-path: /
       exposure:
         include: health,info,metrics
   tracing:

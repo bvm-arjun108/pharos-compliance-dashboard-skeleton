@@ -22,7 +22,8 @@ mvn spring-boot:run
 Runs on `http://localhost:8085`. Requires access to a PostgreSQL database with the Pharos schema (configure via `DB_URL`/`DB_USER`/`DB_PASSWORD`, or your approved local mechanism).
 
 ```bash
-curl --fail http://localhost:8085/actuator/health
+curl --fail http://localhost:8085/
+curl --fail http://localhost:8085/info
 ```
 
 Full API surface: `http://localhost:8085/swagger-ui.html`.

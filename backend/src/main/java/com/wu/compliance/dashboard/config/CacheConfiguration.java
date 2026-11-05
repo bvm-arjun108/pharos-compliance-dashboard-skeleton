@@ -63,7 +63,7 @@ public class CacheConfiguration {
       .newBuilder()
       .maximumSize(maximumSize)
       .expireAfterWrite(expireAfterWrite)
-      // exposes hit/miss/eviction counts via /actuator/metrics/cache.*
+      // exposes hit/miss/eviction counts via /metrics/cache.*
       .recordStats()
       .build());
   }
