@@ -71,40 +71,23 @@ button, select { cursor: pointer; }
   height: 100%;
   margin: 0 auto;
   padding: 0 var(--page-pad);
-  align-items: center;
-  gap: 13px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 5px;
 }
 
-.system-header__icon {
-  display: grid;
-  flex: 0 0 42px;
-  height: 42px;
-  place-items: center;
-  color: #23221e;
-  border: 1px solid #dddad0;
-  border-radius: 9px;
-  background: #eeece4;
+.system-header__wordmark {
+  display: block;
+  width: 142px;
+  height: auto;
 }
 
-.system-header__icon svg { width: 23px; height: 23px; }
-
-.system-header__text {
-  display: grid;
-  gap: 4px;
-  line-height: 1.12;
-}
-
-.system-header__text strong {
-  color: #181818;
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: -.035em;
-}
-
-.system-header__text span {
+.system-header__subtitle {
   color: #5d5a51;
   font-size: 12px;
   font-weight: 550;
+  line-height: 1.12;
 }
 
 .pharos-layout {
@@ -1487,7 +1470,6 @@ button.metric-value,
 @media (max-width: 700px) {
   :root { --masthead-height: 76px; --system-header-height: 68px; }
   .header-primary { padding-inline: 20px; gap: 16px; }
-  .system-header__text strong { font-size: 21px; }
   .brand { width: 108px; height: 54px; }
   .brand img { width: 106px; }
   .product-title { padding-left: 16px; }
@@ -1508,4 +1490,8 @@ button.metric-value,
   .issue-trend-heading { align-items: flex-start; flex-direction: column; }
   .chart-summary { width: 100%; align-items: flex-start; justify-content: space-between; }
   .daily-health-card { padding-inline: 14px; }
+}
+
+@media (max-width: 510px) {
+  .system-header__wordmark { width: 112px; }
 }
