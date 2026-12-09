@@ -19,10 +19,6 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
         <div class="product-title">
           <strong>Compliance Operations</strong>
         </div>
-        <div class="environment-badge" aria-label="Current environment: Local">
-          <span></span>
-          Local
-        </div>
       </div>
 
       <div class="system-header">
