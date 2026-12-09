@@ -3,8 +3,7 @@
   --masthead-height: 88px;
   --system-header-height: 84px;
   --app-header-height: calc(var(--masthead-height) + var(--system-header-height));
-  /* Shared maximum width and gutters for the header and page content. */
-  --page-max: 1760px;
+  /* Shared outer gutter for the header and dashboard. */
   --page-pad: clamp(20px, 2.5vw, 40px);
   font-family: Inter, Arial, Helvetica, sans-serif;
   color: #202020;
@@ -50,10 +49,7 @@ button, select { cursor: pointer; }
 .header-primary {
   display: flex;
   height: var(--masthead-height);
-  /* Background and the yellow rule stay edge-to-edge; the padding centres the
-     brand/title on the same line as main's content once the viewport passes
-     --page-max. Below that the max() collapses to the plain gutter. */
-  padding: 0 max(var(--page-pad), calc((100% - var(--page-max)) / 2 + var(--page-pad)));
+  padding: 0 var(--page-pad);
   align-items: center;
   gap: 28px;
   border-bottom: 4px solid #ffdd00;
@@ -67,9 +63,7 @@ button, select { cursor: pointer; }
 
 .system-header__inner {
   display: flex;
-  width: min(var(--page-max), 100%);
   height: 100%;
-  margin: 0 auto;
   padding: 0 var(--page-pad);
   flex-direction: column;
   justify-content: center;
@@ -183,8 +177,6 @@ button, select { cursor: pointer; }
 .environment-badge span { width: 7px; height: 7px; background: #ffdd00; border-radius: 50%; }
 
 main {
-  width: min(var(--page-max), 100%);
-  margin: 0 auto;
   padding: clamp(24px, 3vw, 38px) var(--page-pad) 72px;
 }
 
