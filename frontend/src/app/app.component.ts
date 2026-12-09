@@ -25,21 +25,49 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
         </div>
       </div>
 
-      <nav class="system-nav" aria-label="Compliance systems">
-        <div class="system-nav__inner">
-          <a class="active" routerLink="/batches" aria-current="page">Pharos</a>
+      <div class="system-header">
+        <div class="system-header__inner">
+          <div class="system-header__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 15l2 2 4-4" />
+            </svg>
+          </div>
+          <div class="system-header__text">
+            <strong>Pharos</strong>
+            <span>Reporting &amp; reconciliation</span>
+          </div>
         </div>
-      </nav>
+      </div>
+    </header>
 
+    <div class="pharos-layout">
       <nav class="view-nav" aria-label="Pharos views">
         <div class="view-nav__inner">
-          <a routerLink="/batches" routerLinkActive="active">Batch View</a>
-          <a routerLink="/transaction-view" routerLinkActive="active">Transaction View</a>
-          <a routerLink="/report-config" routerLinkActive="active">Report Config</a>
+          <a routerLink="/batches" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <svg class="view-nav__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            Batch View
+          </a>
+          <a routerLink="/transaction-view" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <svg class="view-nav__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 20h18M6 16v-4m6 4V8m6 8V4" />
+            </svg>
+            Transaction View
+          </a>
+          <a routerLink="/report-config" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <svg class="view-nav__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0v6h6M8 13h8m-8 4h8" />
+            </svg>
+            Report Config
+          </a>
         </div>
       </nav>
-    </header>
-    <main><router-outlet /></main>
+      <main><router-outlet /></main>
+    </div>
   `
 })
 export class AppComponent {}

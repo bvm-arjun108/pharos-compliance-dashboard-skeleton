@@ -1,9 +1,9 @@
 :root {
   --failure-red: #c4474f;
-  --app-header-height: 172px;
-  /* Single source of truth for the page grid. The header bar, the view nav and
-     main all share these so their content sits on one vertical line at every
-     width -- change the cap here, not in the three rules below. */
+  --masthead-height: 88px;
+  --system-header-height: 84px;
+  --app-header-height: calc(var(--masthead-height) + var(--system-header-height));
+  /* Shared maximum width and gutters for the header and page content. */
   --page-max: 1760px;
   --page-pad: clamp(20px, 2.5vw, 40px);
   font-family: Inter, Arial, Helvetica, sans-serif;
@@ -49,7 +49,7 @@ button, select { cursor: pointer; }
 
 .header-primary {
   display: flex;
-  height: 88px;
+  height: var(--masthead-height);
   /* Background and the yellow rule stay edge-to-edge; the padding centres the
      brand/title on the same line as main's content once the viewport passes
      --page-max. Below that the max() collapses to the plain gutter. */
@@ -59,98 +59,102 @@ button, select { cursor: pointer; }
   border-bottom: 4px solid #ffdd00;
 }
 
-.system-nav,
-.view-nav {
-  overflow-x: auto;
-  color: #272722;
-  background: #fff;
+.system-header {
+  height: var(--system-header-height);
+  background: #faf9f6;
   border-bottom: 1px solid #d8d7d0;
-  scrollbar-width: none;
 }
 
-.system-nav { height: 38px; }
-
-.view-nav {
-  height: 46px;
-  background: #f8f7f3;
-}
-
-.system-nav::-webkit-scrollbar,
-.view-nav::-webkit-scrollbar { display: none; }
-
-.system-nav__inner,
-.view-nav__inner {
+.system-header__inner {
   display: flex;
   width: min(var(--page-max), 100%);
   height: 100%;
   margin: 0 auto;
   padding: 0 var(--page-pad);
-  align-items: stretch;
-  gap: 34px;
-}
-
-.system-nav a {
-  position: relative;
-  display: inline-flex;
-  height: 100%;
-  padding: 0 4px;
   align-items: center;
-  color: #5d5c56;
-  font-size: 11px;
+  gap: 13px;
+}
+
+.system-header__icon {
+  display: grid;
+  flex: 0 0 42px;
+  height: 42px;
+  place-items: center;
+  color: #23221e;
+  border: 1px solid #dddad0;
+  border-radius: 9px;
+  background: #eeece4;
+}
+
+.system-header__icon svg { width: 23px; height: 23px; }
+
+.system-header__text {
+  display: grid;
+  gap: 4px;
+  line-height: 1.12;
+}
+
+.system-header__text strong {
+  color: #181818;
+  font-size: 25px;
   font-weight: 800;
-  letter-spacing: .08em;
-  text-decoration: none;
-  text-transform: uppercase;
-  white-space: nowrap;
+  letter-spacing: -.035em;
 }
 
-.system-nav a::after {
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  height: 3px;
-  background: transparent;
-  content: '';
+.system-header__text span {
+  color: #5d5a51;
+  font-size: 12px;
+  font-weight: 550;
 }
 
-.system-nav a:hover,
-.system-nav a.active {
-  color: #111;
+.pharos-layout {
+  display: grid;
+  grid-template-columns: clamp(190px, 17vw, 240px) minmax(0, 1fr);
+  min-height: calc(100vh - var(--app-header-height));
 }
 
-.system-nav a.active::after { background: #ffdd00; }
+.pharos-layout > main { min-width: 0; }
+
+.view-nav {
+  background: #050505;
+  border-right: 1px solid #292929;
+}
 
 .view-nav__inner {
-  padding-left: calc(var(--page-pad) + 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 10px;
 }
 
 .view-nav a {
-  position: relative;
-  display: inline-flex;
-  height: 100%;
+  display: flex;
   align-items: center;
+  min-height: 42px;
+  padding: 8px 12px;
   gap: 8px;
-  color: #62625c;
+  border-radius: 6px;
+  color: #ddd;
   font-size: 13px;
   font-weight: 750;
   text-decoration: none;
-  white-space: nowrap;
 }
 
-.view-nav a::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 3px;
-  background: transparent;
-  content: '';
+.view-nav__icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
 }
 
-.view-nav a:hover,
-.view-nav a.active { color: #111; }
-.view-nav a.active::after { background: #ffdd00; }
+.view-nav a:hover { background: #252525; color: #fff; }
+.view-nav a.active { background: #ffdd00; color: #111; }
+.view-nav a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .pharos-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .view-nav { border-right: 0; }
+  .view-nav__inner { padding: 8px var(--page-pad); }
+}
 
 .brand {
   display: flex;
@@ -1481,12 +1485,9 @@ button.metric-value,
 }
 
 @media (max-width: 700px) {
-  :root { --app-header-height: 160px; }
-  .header-primary { height: 76px; padding-inline: 20px; gap: 16px; }
-  .system-nav { height: 36px; }
-  .view-nav { height: 48px; }
-  .system-nav__inner { padding-inline: 20px; }
-  .view-nav__inner { padding-right: 20px; padding-left: 32px; gap: 24px; }
+  :root { --masthead-height: 76px; --system-header-height: 68px; }
+  .header-primary { padding-inline: 20px; gap: 16px; }
+  .system-header__text strong { font-size: 21px; }
   .brand { width: 108px; height: 54px; }
   .brand img { width: 106px; }
   .product-title { padding-left: 16px; }
