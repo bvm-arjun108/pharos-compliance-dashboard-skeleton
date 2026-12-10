@@ -156,6 +156,11 @@ main {
   padding: 16px var(--page-pad) 72px;
 }
 
+/* Drill-down pages supply their own gutters. */
+.pharos-layout > main:has(> .drilldown-page) {
+  padding: 0;
+}
+
 .planned-view { max-width: 1050px; }
 
 .planned-view__intro { max-width: 760px; }

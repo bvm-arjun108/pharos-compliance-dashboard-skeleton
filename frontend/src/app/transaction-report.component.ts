@@ -210,7 +210,8 @@ interface RawPeriodReportResponse {
   standalone: true,
   imports: [DatePipe, DecimalPipe, RouterLink],
   templateUrl: './transaction-report.component.html',
-  styleUrl: './transaction-report.component.css'
+  styleUrl: './transaction-report.component.css',
+  host: { class: 'drilldown-page' }
 })
 export class TransactionReportComponent implements OnInit {
   private readonly http = inject(HttpClient);

@@ -84,7 +84,6 @@ type ReportPeriod = DashboardReportPeriod;
       <div class="filter-panel__heading">
         <div>
           <p class="eyebrow">Search & filter</p>
-          <h2 id="filter-heading">Transaction view criteria</h2>
         </div>
         <div class="filter-panel__actions">
           <button class="text-button" type="button" (click)="resetFilters()">Reset all</button>

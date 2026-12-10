@@ -184,7 +184,8 @@ interface ReportConfigDetailsResponse {
   standalone: true,
   imports: [DatePipe, DecimalPipe, FormsModule],
   templateUrl: './batch-explorer.component.html',
-  styleUrl: './batch-explorer.component.css'
+  styleUrl: './batch-explorer.component.css',
+  host: { class: 'drilldown-page' }
 })
 export class BatchExplorerComponent implements OnInit {
   private readonly http = inject(HttpClient);

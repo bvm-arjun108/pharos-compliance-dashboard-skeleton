@@ -98,7 +98,7 @@ type ExplorerMetricFocus = 'DEFAULT' | 'REPORTED' | 'EXCLUDED';
     <section class="filter-panel" aria-labelledby="filter-heading">
       <div class="filter-panel__heading">
         <div>
-          <h2 id="filter-heading">Dashboard filters</h2>
+          <p class="eyebrow">Search & filter</p>
         </div>
         <div class="filter-panel__actions">
           <button class="text-button" type="button" (click)="resetFilters()">Reset all</button>
