@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 337 105" role="img" aria-label="Pharos">
+  <defs>
+    <linearGradient id="beam" x1="0" x2="1">
+      <stop stop-color="#ffdb00" stop-opacity=".14"/>
+      <stop offset=".27" stop-color="#ffdb00"/>
+      <stop offset=".73" stop-color="#ffdb00"/>
+      <stop offset="1" stop-color="#ffdb00" stop-opacity=".14"/>
+    </linearGradient>
+  </defs>
+  <g fill="#f5f3ed" fill-rule="evenodd">
+    <path d="M0 43h23c14 0 22 8 22 20s-8 20-22 20H13v16H0zm13 12v16h9c6 0 10-3 10-8s-4-8-10-8z"/>
+    <path d="M53 43h13v21h20V43h13v56H86V76H66v23H53z"/>
+    <path d="M186 43h23c14 0 22 7 22 19 0 9-4 15-11 18l14 19h-15l-12-17h-8v17h-13zm13 12v15h9c6 0 10-3 10-8s-4-7-10-7z"/>
+    <path d="M266 42c17 0 29 12 29 29s-12 29-29 29-29-12-29-29 12-29 29-29zm0 12c-10 0-16 7-16 17s6 17 16 17 16-7 16-17-6-17-16-17z" transform="translate(-3)"/>
+    <path d="M312 42c8 0 14 3 19 7l-7 9c-4-3-8-5-13-5-4 0-7 2-7 5 0 3 3 5 10 7 11 3 18 7 18 17 0 11-9 18-22 18-9 0-17-3-23-9l8-9c5 5 10 7 16 7 5 0 8-2 8-6s-4-5-11-7c-10-3-17-7-17-17 0-10 8-17 21-17z" transform="translate(5) translate(292) scale(.97 1) translate(-292)"/>
+  </g>
+  <path fill="#efa500" d="M124 2h35l25 101h-83z"/>
+  <path fill="url(#beam)" d="M78 27l64 2 64-2v10l-64-2-64 2z"/>
+  <path fill="#232629" d="M128 26l14-11 14 11v19h-3l4 19-33 13 6-32h-2zm-5 66 34-13 6 24h-44z"/>
+  <path fill="#ffdd00" d="M134 29h16v9h-16z"/>
+</svg>

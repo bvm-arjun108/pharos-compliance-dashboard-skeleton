@@ -98,8 +98,7 @@ type ExplorerMetricFocus = 'DEFAULT' | 'REPORTED' | 'EXCLUDED';
     <section class="filter-panel" aria-labelledby="filter-heading">
       <div class="filter-panel__heading">
         <div>
-          <p class="eyebrow">Search & filter</p>
-          <h2 id="filter-heading">Dashboard criteria</h2>
+          <h2 id="filter-heading">Dashboard filters</h2>
         </div>
         <div class="filter-panel__actions">
           <button class="text-button" type="button" (click)="resetFilters()">Reset all</button>
@@ -178,7 +177,6 @@ type ExplorerMetricFocus = 'DEFAULT' | 'REPORTED' | 'EXCLUDED';
     <section class="kpi-section" aria-labelledby="kpi-heading" [attr.aria-busy]="dashboardLoading()">
       <div class="kpi-section__heading">
         <div>
-          <p class="eyebrow">Operational snapshot</p>
           <h2 id="kpi-heading">Overview</h2>
         </div>
         @if (dashboardDetails(); as details) {
@@ -188,7 +186,6 @@ type ExplorerMetricFocus = 'DEFAULT' | 'REPORTED' | 'EXCLUDED';
 
       <div class="kpi-grid">
         <div class="kpi-batch-group">
-        <p class="eyebrow kpi-batch-group__label">Batches Overview</p>
         <div class="kpi-batch-group__cards">
         <button class="kpi-card kpi-card--total kpi-card--link" type="button" (click)="openBatchExplorer('ALL')" [disabled]="dashboardLoading() || !!dashboardError()">
           <div class="kpi-card__topline">

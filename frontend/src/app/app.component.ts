@@ -19,18 +19,8 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
         <div class="product-title">
           <strong>Compliance Operations</strong>
         </div>
-      </div>
-
-      <div class="system-header">
-        <div class="system-header__inner">
-          <img
-            class="system-header__wordmark"
-            src="assets/images/pharos-wordmark.svg"
-            alt="Pharos"
-            width="337"
-            height="105"
-          />
-          <span class="system-header__subtitle">Reporting &amp; reconciliation</span>
+        <div class="header-wordmark">
+          <img src="assets/images/pharos-wordmark-dark-background.svg" alt="Pharos" width="337" height="105" />
         </div>
       </div>
     </header>
